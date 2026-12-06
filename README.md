@@ -26,6 +26,5 @@ An educational, exploratory patient health dashboard project based on the Sapphi
 - **BP Risk** is a simplified descriptive grouping: Lower Range when systolic <120 and diastolic <80; Elevated when systolic 120–129 and diastolic <80; High otherwise. It is not a diagnosis or a substitute for clinical assessment.
 - Patient observations are observational. The dashboard does not establish that smoking causes a condition.
 
-## Data sharing
-The repository and Pages site are public. The patient-level CSV is publicly accessible as `data/Smoking_Health_Analysis.csv` and is loaded by the dashboard in each visitor's browser. Do not use this publication pattern for private or identifiable records.
+
 
