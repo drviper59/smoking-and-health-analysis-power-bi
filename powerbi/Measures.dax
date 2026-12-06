@@ -1,0 +1,21 @@
+Total Patients = DISTINCTCOUNT('Patients'[Patient_ID])
+
+Current Smokers = CALCULATE([Total Patients], 'Patients'[Smoking_Status] = "Current Smoker")
+
+Patients with Recorded Organ = CALCULATE([Total Patients], 'Patients'[Organ Recorded] = TRUE())
+
+Patients with Recorded Condition = CALCULATE([Total Patients], 'Patients'[Condition Recorded] = TRUE())
+
+Current Smoker Rate = DIVIDE([Current Smokers], [Total Patients])
+
+Avg Cigarettes per Day = AVERAGE('Patients'[Cigarettes_Per_Day])
+
+Avg Cholesterol (mg/dL) = AVERAGE('Patients'[Total_Cholesterol_mg_dL])
+
+Avg Systolic BP (mmHg) = AVERAGE('Patients'[Systolic_BP_mmHg])
+
+Avg Diastolic BP (mmHg) = AVERAGE('Patients'[Diastolic_BP_mmHg])
+
+Avg Smoking Years = AVERAGE('Patients'[Years_Smoking])
+
+Condition Rate = DIVIDE([Patients with Recorded Condition], [Total Patients])

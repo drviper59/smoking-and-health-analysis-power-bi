@@ -1,0 +1,24 @@
+Age Group =
+SWITCH(TRUE(), 'Patients'[Age] <= 29, "18-29", 'Patients'[Age] <= 44, "30-44", 'Patients'[Age] <= 59, "45-59", "60+")
+
+Age Group Sort =
+SWITCH('Patients'[Age Group], "18-29", 1, "30-44", 2, "45-59", 3, "60+", 4)
+
+BP Risk =
+VAR S = 'Patients'[Systolic_BP_mmHg]
+VAR D = 'Patients'[Diastolic_BP_mmHg]
+RETURN SWITCH(TRUE(), S < 120 && D < 80, "Lower Range", S >= 120 && S < 130 && D < 80, "Elevated", "High")
+
+BP Risk Sort =
+SWITCH('Patients'[BP Risk], "Lower Range", 1, "Elevated", 2, "High", 3)
+
+Condition Recorded = 'Patients'[Health_Condition] <> "No Diagnosed Condition"
+
+Organ Recorded = 'Patients'[Diagnosed_Organ] <> "No Recorded Organ Condition"
+
+Smoking Exposure Band =
+VAR C = 'Patients'[Cigarettes_Per_Day]
+RETURN SWITCH(TRUE(), C = 0, "0", C <= 5, "1-5", C <= 10, "6-10", C <= 20, "11-20", "21+")
+
+Smoking Exposure Band Sort =
+SWITCH('Patients'[Smoking Exposure Band], "0", 1, "1-5", 2, "6-10", 3, "11-20", 4, "21+", 5)

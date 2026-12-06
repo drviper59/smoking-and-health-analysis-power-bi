@@ -1,0 +1,5 @@
+# Power BI binary work files are kept local.
+*.pbix
+*.pbip
+*.pbit
+*.xlsx
